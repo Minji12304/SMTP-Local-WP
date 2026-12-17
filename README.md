@@ -36,3 +36,19 @@ PRUEBA FINAL DEL FORMULARIO (2 min, opcional)
  3. Si la notificación llega a la bandeja del destinatario,
     quedó verificado de punta a punta.
 ==================================================
+
+CÓMO EDITAR
+--------------------------------------------------
+
+Si quieres usarlo en cualquier otro dominio que tenga WP y Forminator, sólo debes editar unos detalles mínimos en el script de python.
+
+Cambia 6 cosas:
+
+1. **HOST** (línea 32): 'ftp.example.com' → FTP del otro hosting.
+2. **USER y PW** (líneas 33-34): credenciales FTP del otro hosting.
+3. **TEST_DEFAULT** (línea 39): 'info@example.com' → un correo real del otro dominio.
+4. **FALLBACK_SITES** (líneas 47-53): la lista de carpetas → carpetas del otro hosting (o deja solo ['public_html']).
+5. **Filtro en descubrir()** (líneas 315-316 y 322): donde dice d == 'example.com' or d.endswith('.example.com') → el otro dominio; y dominio = 'example.com' if d == 'public_html' else d → el otro dominio.
+6. **Dentro de MU_CONTENT** (líneas 82-84): $from_email = 'info@example.com'; → correo real del otro dominio (y el 'example.com' de la línea siguiente, solo estético).
+
+El SMTP (127.0.0.1:25) y el resto del código no se tocan.

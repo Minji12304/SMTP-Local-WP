@@ -27,8 +27,8 @@ import time
 import urllib.request
 
 # ------------------------------------------------------------------ datos
-HOST = ' '
-USER = ' '
+HOST = 'ftp.example.com'
+USER = 'z@example.com'
 PW   = ' '
 
 MU_NAME       = 'zg-smtp-local.php'
@@ -56,8 +56,8 @@ FALLBACK_SITES = [
 # ------------------------------------------------------------------ corrector de correo (mu-plugin, ya probado en producción)
 MU_CONTENT = r"""<?php
 /**
- * Plugin Name: SMTP Local
- * Description: Envía todo el correo de WordPress (Forminator incluido) vía SMTP local del servidor (Exim 127.0.0.1:25, sin auth) con remitente real del dominio example.com para que los correos lleguen a las bandejas (SPF y DKIM alineados). Registra fallos en wp-content/zg_mail_fail.log.
+ * Plugin Name: SMTP LocalEnvía todo el correo de WordPress (Forminator incluido) vía SMTP local del servidor (Exim 127.0.0.1:25, sin auth) con remitente real del dominio para que los correos lleguen a las bandejas (SPF y DKIM alineados). Registra fallos en wp-content/zg_mail_fail.log.
+ * Description: 
  * Version: 1.0.0
  */
 
@@ -68,8 +68,8 @@ add_action('phpmailer_init', 'zg_smtp_local_config', 999999);
 function zg_smtp_local_config($phpmailer) {
     if (!($phpmailer instanceof \PHPMailer\PHPMailer\PHPMailer)) { return; }
     $phpmailer->isSMTP();
-    $phpmailer->Host       = '127.0.0.1';
-    $phpmailer->Port       = 25;
+    $phpmailer->Host       = '127.0.0.1:25';
+    $phpmailer->Port       =  25;
     $phpmailer->SMTPAuth   = false;
     $phpmailer->SMTPSecure = false;
     $phpmailer->SMTPAutoTLS = false;
